@@ -20,8 +20,8 @@ export const navLinks = [
 export const caseLinks = products.filter((product) => !product.comingSoon).map(({ title, to }) => ({ label: title, to }))
 
 export const contact = {
-  phone: '0942 655 204',
-  email: 'kinhlupinfo@gmail.com',
+  phone: '0362 412 972',
+  email: 'kinhlupbg@gmail.com',
 }
 
 // Link trang mạng xã hội / gian hàng (bỏ tham số theo dõi như fbclid). href trống: biểu tượng chưa bấm được

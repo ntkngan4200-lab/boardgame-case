@@ -14,9 +14,24 @@
 //   c. Triển khai → Tùy chọn triển khai mới → Ứng dụng web (Thực thi với tư cách: Tôi; Người có quyền truy cập: Bất kỳ ai)
 //      → chép URL /exec vào appsScriptUrl trong src/lib/backend.js.
 //   Sửa file này về sau: Triển khai → Quản lý các lần triển khai → sửa → Phiên bản mới (giữ nguyên URL).
+//
+// Chuyển sang tài khoản Google khác mà vẫn giữ dữ liệu cũ (Sheet cũ không bị sửa hay xoá):
+//   1. Tài khoản mới: tạo Google Sheet trống → dán file này vào Apps Script → chạy caiDat → triển khai Ứng dụng web
+//      → chép URL /exec mới vào appsScriptUrl trong src/lib/backend.js và đưa web lên lại.
+//      Từ lúc này mọi lượt truy cập, tiến trình, kết quả đều ghi vào Sheet mới.
+//   2. Tài khoản cũ: dán file này vào Apps Script của Sheet cũ → Lưu (không cần triển khai lại) → chạy xuatTienTrinh:
+//      tiến trình chơi (lưu trong Thuộc tính tập lệnh, không nằm trên Sheet) được chép ra tab "Sao lưu tiến trình".
+//      Sau đó chia sẻ Sheet cũ cho tài khoản mới (Người xem là đủ).
+//   3. Tài khoản mới: điền ID Sheet cũ vào OLD_SPREADSHEET_ID (đoạn giữa /d/ và /edit trong đường dẫn) → chạy chuyenDuLieuCu:
+//      chép mọi hàng của các tab "Thời gian chơi - P…" và tiến trình đã sao lưu sang Sheet mới. Chạy lại nhiều lần
+//      cũng không bị trùng hàng; tiến trình đã có ở Sheet mới (người chơi tiếp sau khi chuyển) được giữ nguyên.
 
-const NOTIFY_EMAIL = 'kinhlupinfo@gmail.com'
+const NOTIFY_EMAIL = 'kinhlupbg@gmail.com'
 const TIME_ZONE = 'Asia/Ho_Chi_Minh'
+// Chỉ dùng khi chuyển dữ liệu từ Sheet của tài khoản cũ (hàm chuyenDuLieuCu)
+const OLD_SPREADSHEET_ID = ''
+const PROGRESS_BACKUP_SHEET = 'Sao lưu tiến trình'
+const PROGRESS_PREFIX = 'tien-trinh:'
 const LEGACY_LOG_SHEET = 'Truy cập'
 // Mỗi sản phẩm một tab "Thời gian chơi - P1", "Thời gian chơi - P2"…: mỗi lần nhập mã ghi một hàng (4 cột đầu),
 // mỗi lượt phá xong vụ án ghi thêm một hàng "Hoàn thành vụ án" kèm Lượt chơi + Thời gian chơi
@@ -219,7 +234,7 @@ function checkCode(request) {
 }
 
 function progressKey(player) {
-  return `tien-trinh:${player.productId}:${player.code}`
+  return `${PROGRESS_PREFIX}${player.productId}:${player.code}`
 }
 
 function readProgress(player) {
@@ -308,6 +323,71 @@ function xoaDuLieuMau() {
     }
   }
   console.log(`Đã xoá ${removed} lượt mẫu.`)
+}
+
+// Chạy ở Sheet CŨ khi chuyển tài khoản: chép tiến trình chơi của mọi mã ra tab "Sao lưu tiến trình" (ghi đè bản sao lưu trước)
+function xuatTienTrinh() {
+  const properties = PropertiesService.getScriptProperties().getProperties()
+  const rows = Object.keys(properties)
+    .filter((key) => key.indexOf(PROGRESS_PREFIX) === 0)
+    .sort()
+    .map((key) => [key, properties[key]])
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
+  const sheet = spreadsheet.getSheetByName(PROGRESS_BACKUP_SHEET) || spreadsheet.insertSheet(PROGRESS_BACKUP_SHEET)
+  sheet.clear()
+  sheet.getRange('A:B').setNumberFormat('@')
+  sheet.getRange(1, 1, 1, 2).setValues([['Khoá', 'Tiến trình (JSON)']])
+  if (rows.length > 0) sheet.getRange(2, 1, rows.length, 2).setValues(rows)
+  console.log(`Đã sao lưu tiến trình của ${rows.length} mã vào tab "${PROGRESS_BACKUP_SHEET}".`)
+}
+
+// Chạy ở Sheet MỚI khi chuyển tài khoản: chép lượt truy cập/kết quả và tiến trình từ Sheet cũ (OLD_SPREADSHEET_ID).
+// Chỉ đọc Sheet cũ. Hàng cũ và hàng mới được gộp, bỏ hàng trùng, xếp theo Thời gian; chạy lại không bị nhân đôi.
+function chuyenDuLieuCu() {
+  if (!OLD_SPREADSHEET_ID) throw new Error('Hãy điền ID Sheet cũ vào OLD_SPREADSHEET_ID rồi chạy lại.')
+  const old = SpreadsheetApp.openById(OLD_SPREADSHEET_ID)
+  const width = LOG_HEADER.length
+  const report = []
+
+  old.getSheets().forEach((oldSheet) => {
+    const name = oldSheet.getName()
+    const match = SHEET_NAME.exec(name) || /^P(\d+)$/.exec(name)
+    if (!match || oldSheet.getLastRow() < 2) return
+    const sheet = productSheet(`p${match[1]}`)
+    const oldRows = oldSheet.getRange(2, 1, oldSheet.getLastRow() - 1, width).getValues()
+    const newRows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues() : []
+    const seen = {}
+    const merged = oldRows.concat(newRows).filter((row) => {
+      if (row.every((cell) => cell === '')) return false
+      const key = JSON.stringify(row.map((cell) => (cell instanceof Date ? cell.getTime() : cell)))
+      if (seen[key]) return false
+      seen[key] = true
+      return true
+    })
+    const time = (row) => (row[0] instanceof Date ? row[0].getTime() : 0)
+    merged.sort((a, b) => time(a) - time(b))
+    if (merged.length > 0) sheet.getRange(2, 1, merged.length, width).setValues(merged)
+    shadeDays(sheet)
+    report.push(`${sheet.getName()}: ${merged.length - newRows.length} hàng từ Sheet cũ`)
+  })
+
+  const backup = old.getSheetByName(PROGRESS_BACKUP_SHEET)
+  let imported = 0
+  if (backup && backup.getLastRow() > 1) {
+    const properties = PropertiesService.getScriptProperties()
+    backup
+      .getRange(2, 1, backup.getLastRow() - 1, 2)
+      .getValues()
+      .forEach(([key, json]) => {
+        if (String(key).indexOf(PROGRESS_PREFIX) !== 0 || !json || properties.getProperty(key)) return
+        properties.setProperty(String(key), String(json))
+        imported++
+      })
+  } else {
+    report.push(`Chưa có tab "${PROGRESS_BACKUP_SHEET}" ở Sheet cũ: chạy xuatTienTrinh ở Sheet cũ trước để chép tiến trình.`)
+  }
+  report.push(`Tiến trình: ${imported} mã`)
+  console.log(report.join('\n'))
 }
 
 // Chạy một lần sau khi dán script: tạo lịch gửi thống kê mỗi ngày lúc 8 giờ sáng và lịch tự đặt tên tab mới.

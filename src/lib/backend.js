@@ -1,6 +1,6 @@
-// URL Web app của Google Apps Script (apps-script/kinh-lup.gs): gửi yêu cầu hồ sơ về kinhlupinfo@gmail.com,
+// URL Web app của Google Apps Script (apps-script/kinh-lup.gs): gửi yêu cầu hồ sơ về kinhlupbg@gmail.com,
 // ghi lượt truy cập, lưu tiến trình theo mã.
-const appsScriptUrl = 'https://script.google.com/macros/s/AKfycbzUfkVQHmZGiRy1fB7eqHzpAbayiHG-938NF3nuJg2BzhqvUUeOEWaVNUa1IF1HbLc7/exec'
+const appsScriptUrl = 'https://script.google.com/macros/s/AKfycbxLvLjadMScKitvTOMlXkAEdgggLHlqqEKYBRXo1usJvoTgGGBQZasgCJ6r71wt98Z4tg/exec'
 
 // Gửi dạng text/plain để trình duyệt không cần preflight CORS (Apps Script không trả lời OPTIONS)
 export async function callBackend(action, payload, { timeout = 8000, keepalive = false } = {}) {
