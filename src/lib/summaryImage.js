@@ -163,7 +163,8 @@ export async function renderSummaryImage({ title, timeText, date, ranking }) {
   ctx.drawImage(logo, 8.5 * U, 9 * U, (logo.width / logo.height) * logoHeight, logoHeight)
 
   // Khối thời gian: căn giữa theo chiều dọc khi không có khối xếp hạng
-  const top = ranking ? 50 * U : 78 * U
+  // Khối xếp hạng kết thúc trên mép mộc ở góc phải dưới (mộc không đè vào thời gian nhanh nhất)
+  const top = ranking ? 38 * U : 70 * U
   text(ctx, 'Bạn đã dành', W / 2, top, { font: `600 ${5.2 * U}px ${BODY}` })
   text(ctx, timeText, W / 2, top + 17 * U, { font: `400 ${13 * U}px ${ANTON}` })
   mixedLine(

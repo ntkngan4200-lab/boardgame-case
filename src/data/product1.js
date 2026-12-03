@@ -208,7 +208,7 @@ const falseAnswers = {
       // Gợi ý 1 khoá bằng câu hỏi phụ. Đáp án: Dũng, Dũng Ngã Sáu, Vũ Văn Dũng, Văn Dũng
       // (hash "p1-o2-q2:goi-y-1:<cụm từ>", câu trả lời chứa cụm "dung" là đúng).
       {
-        text: 'Ai là người có sự thay đổi có thể nhận thấy được sau thời điểm nạn nhân tử vong?',
+        text: 'Ai là người có sự thay đổi, có thể nhận thấy được, sau thời điểm nạn nhân tử vong?',
         gate: {
           id: 'goi-y-1',
           label: 'Nhật ký thẻ từ ghi nhận thẻ của Trần Chi Linh đã lên tầng 4 lúc 16g00 ngày 09/10. Vậy Linh đã gặp ai vào thời điểm đó?',

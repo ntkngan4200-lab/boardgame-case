@@ -1390,7 +1390,8 @@
     flex: 1;
     flex-direction: column;
     justify-content: center;
-    padding-bottom: 2cqi;
+    /* Đẩy khối nội dung lên cao để mộc ở góc phải dưới không đè vào thời gian nhanh nhất */
+    padding-bottom: 24cqi;
   }
 
   .wrap-card__lead {
