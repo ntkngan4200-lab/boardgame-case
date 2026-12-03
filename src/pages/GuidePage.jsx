@@ -73,7 +73,7 @@ const steps = [
     body: (
       <>
         <p>
-          Đây là lúc các bạn phát huy tối đa kỹ năng quan sát và tư duy suy luận để truy vết các dữ kiện từ bộ hồ sơ
+          Đây là lúc bạn phát huy tối đa kỹ năng quan sát và tư duy suy luận để truy vết các dữ kiện từ bộ hồ sơ
           được cung cấp. Những manh mối đắt giá đôi khi ẩn giấu ở những chi tiết nhỏ nhất — <em>Insight starts in sight!</em>
         </p>
         <ul className="mt-6 grid grid-cols-2 gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-4">
@@ -92,7 +92,7 @@ const steps = [
       <div className="grid gap-8 sm:grid-cols-2 sm:items-center sm:gap-10">
         <p>
           Khoảnh khắc quyết định để các ẩn số chính thức lộ diện. Hãy đưa ra kết luận cuối cùng dựa trên chuỗi suy luận
-          của bạn. Các bạn đã sẵn sàng để vén màn toàn bộ bí mật chưa?
+          của bạn. Bạn đã sẵn sàng để vén màn toàn bộ bí mật chưa?
         </p>
         <PhoneMockup image={guideImages.q1Mobile} />
       </div>

@@ -117,7 +117,7 @@ const questions = {
     // Đáp án câu hỏi phụ: dãy 12102006, 12 10 2006 (ký tự ngăn cách bất kỳ) hoặc KQ12102006, hash như phraseHashes với fieldId 'goi-y-1'.
     hint: {
       id: 'goi-y-1',
-      label: 'Dãy số nào trông giống ngày sinh nhưng không nằm trong các mục liên quan đến ngày sinh?',
+      label: 'Dãy số nào trông giống ngày sinh nhưng không được ghi nhận ở các mục liên quan đến ngày tháng và ngày sinh?',
       phraseHashes: [
         '4c93698da44dcd91495a4167a1e73dd6b98f5db60e802c5bba8cde27e9238ad7',
         '0f64c64ced60573d8814d846532d8f736c5db9b2429d56770ca49daec931c04d',
@@ -125,7 +125,7 @@ const questions = {
         'fd22e641b2652cf13ae1d26243d0f9d79617fec7493a665c2af937f2be545f68',
       ],
       wrong: 'Chưa chính xác. Hãy quan sát kỹ các dãy số trong vật chứng.',
-      text: 'Mục đích của các bài báo được cung cấp "ngẫu nhiên" trong bộ hồ sơ là gì? Hãy để ý đến ngày phát hành của các số báo đó.',
+      text: 'Tại sao các bài báo "ngẫu nhiên" lại xuất hiện trong phòng 404? Hãy để ý đến ngày phát hành của các số báo đó.',
     },
     backTo: '/p1/huong-dan',
     next: {
@@ -208,10 +208,10 @@ const falseAnswers = {
       // Gợi ý 1 khoá bằng câu hỏi phụ. Đáp án: Dũng, Dũng Ngã Sáu, Vũ Văn Dũng, Văn Dũng
       // (hash "p1-o2-q2:goi-y-1:<cụm từ>", câu trả lời chứa cụm "dung" là đúng).
       {
-        text: 'Hãy dùng phương pháp loại trừ, ai là người có nhiều khả năng gặp nạn nhân cuối cùng nhất?',
+        text: 'Ai là người có sự thay đổi có thể nhận thấy được sau thời điểm nạn nhân tử vong?',
         gate: {
           id: 'goi-y-1',
-          label: 'Nhật ký thẻ từ ghi nhận Trần Chi Linh đã lên tầng 4 lúc 16g00 ngày 09/10. Vậy Linh đã gặp ai vào thời điểm đó?',
+          label: 'Nhật ký thẻ từ ghi nhận thẻ của Trần Chi Linh đã lên tầng 4 lúc 16g00 ngày 09/10. Vậy Linh đã gặp ai vào thời điểm đó?',
           phraseHashes: [
             '0314112f21c54a2930f6ccbb7f8096b733c9686f8524e4473868e2a3574f17a6',
             'f679c6da319a5bcb8547557f91ed61b3ba3e96eb4e544c596caed87603a0d7e6',
@@ -221,7 +221,7 @@ const falseAnswers = {
           wrong: 'Chưa chính xác. Hãy đối chiếu kỹ nhật ký thẻ từ với lời khai.',
         },
       },
-      'Ai là người có sự thay đổi, có thể nhận thấy được, sau thời điểm nạn nhân tử vong?',
+      'Ai là người vô tình tiết lộ thông tin về vị trí duy nhất còn đang sơn sửa trong Khách sạn Mai Hoa?',
     ],
   },
 }

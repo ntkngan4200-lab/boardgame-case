@@ -13,8 +13,8 @@ export function PlayIntroPage() {
   const [, , objectiveId, questionId] = access.next.split('/')
   const firstQuestion = getQuestion(productId, objectiveId, questionId)
   const start = (
-    <Link to={access.next} replace className="intro-start-link">
-      BẮT ĐẦU PHÁ ÁN
+    <Link to={access.next} replace className="buy-button">
+      Bắt đầu phá án
     </Link>
   )
 
@@ -24,8 +24,13 @@ export function PlayIntroPage() {
       <section className="px-4 py-14 sm:px-8 sm:py-20 lg:py-24" aria-labelledby="intro-title">
         <article className="intro-sheet mx-auto max-w-3xl px-5 py-10 sm:px-12 sm:py-14">
           <header className="text-balance text-center text-lg font-bold leading-snug sm:text-2xl">
-            <h1 id="intro-title">Chưa biết bắt đầu từ đâu? Đừng lo, Kính Lúp sẽ đồng hành cùng bạn nhé.</h1>
-            <p className="mt-5">Nhưng nếu bạn đã quen thuộc với quá trình phá án thì {start} nào.</p>
+            <h1 id="intro-title">Nếu bạn đã quen thuộc với quá trình phá án thì</h1>
+            <div className="mt-5">{start}</div>
+            <p className="mt-6">
+              Nhưng nếu chưa biết bắt đầu từ đâu,
+              <br />
+              đừng lo, Kính Lúp sẽ đồng hành cùng bạn nhé.
+            </p>
           </header>
 
           <ol className="intro-steps mt-10 sm:mt-12">
@@ -58,7 +63,7 @@ export function PlayIntroPage() {
             <li>
               <StepTitle n={3}>Lập luận từ hồ sơ được bàn giao</StepTitle>
               <p>
-                Đây là lúc các bạn phát huy tối đa kỹ năng quan sát và tư duy suy luận để truy vết các dữ kiện từ bộ hồ
+                Đây là lúc bạn phát huy tối đa kỹ năng quan sát và tư duy suy luận để truy vết các dữ kiện từ bộ hồ
                 sơ được cung cấp.
               </p>
             </li>
@@ -66,15 +71,18 @@ export function PlayIntroPage() {
             <li className="grid items-start gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
               <div>
                 <StepTitle n={4}>Kiểm tra đáp án</StepTitle>
-                <p>Bạn hãy nhập đáp án hoặc chọn đáp án theo yêu cầu nhé.</p>
+                <p>
+                  Bạn hãy nhập đáp án hoặc chọn đáp án theo yêu cầu nhé. Đây là lúc quyết định mọi sự thật đã được làm
+                  sáng tỏ, hay vẫn còn những chi tiết đang bị bỏ ngỏ.
+                </p>
               </div>
               <PhoneMock />
             </li>
           </ol>
 
           <footer className="mt-12 border-t border-maroon/20 pt-10 text-center text-lg font-bold leading-snug sm:text-2xl">
-            <p className="text-balance">Các bạn đã sẵn sàng để vén màn toàn bộ bí mật chưa?</p>
-            <p className="mt-5">{start} nào.</p>
+            <p className="text-balance">Bạn đã sẵn sàng để vén màn toàn bộ bí mật chưa?</p>
+            <div className="mt-6">{start}</div>
           </footer>
         </article>
       </section>
