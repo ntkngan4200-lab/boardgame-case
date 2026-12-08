@@ -116,6 +116,109 @@ const CODE_HASHES = [
   'fc5b0137230346a602fa2716cda121889521b5f72c2b9c2583b5c26bb7f85941',
   '4778d0a3171c4d66e596233983b7d56af7f1cf14aed2e0a70b731a285ae4b8e8',
   '5b5a7a1587b79cf223944af741e389d8ec00b7a643fa6cf36931d8c0ca58cb14',
+  'ff23079c16cb673284614383d5ba1a0fa805ccee14fe6df6a9dc6c70d5a8c2da',
+  '206c991e6029ce8daaa176c4019b7c410d6fd49b12bac2c868d590c138d932f4',
+  '2e438681a5ce918378df99fd2fb7ddc5fde38d5256ef1766a4903aa48019dbf1',
+  '2391ef7ec2109751b11b4e328536d7019406fcf208245a91e234a1ae28c878b0',
+  '161d9f851addc4be6369722aa4ffc6da0fb54a22de97fece80f94624a7063f61',
+  '3b502ab746818ef692283b1f9bd66dd49cda86e0659831bd511203394fd89c37',
+  '544dc3e9d62dcb280ba608497af082b64bf98d34e3fdfa9d762ae1622a1d6b43',
+  '0347f722fb771aca3e7398c997d3d42014b5f583ba477fe0ff24803402bcdd9d',
+  '326d1e0cba619f5c634151c7be1c64958df6699d070d6f18472e4e3ed6737999',
+  '4f69dd3246d1364fd3fc6c5754a0327db37079728bd451e0f3a21ffe4fe3ff50',
+  '03011538773d03f9eae1a3be43be113eb6969a438cc7211b04373ff767821a35',
+  '24ab868c133c50881f607d50fbd0c030101052e2ee0abea47d8c380cb3a6eba9',
+  '3817f46c4995052f70f8c30a4837c3a27b8b2cc677065c5a3c907c713796e995',
+  'c70403244e9e9812bc494c4eccc5c581069010a78491db16c62e88fabeced2bf',
+  '4b540623b214751ff00af26a97d50ab89e04947413417f6798a48f3778229742',
+  '630dc739dce3ecc9dabb0a223a6075dc0b45bf745605042bdf8a5a4d2a4d52e2',
+  '394c5cf8c1f749f570f7baa9bd706b3706fd4e3c2300bd092c66657d658576cd',
+  'aeea8bb84f8f8b734cdc523e1f5722ce099e803adc06c56c77a4e2ff453721e4',
+  '385213790267ca9d70e54622dd81c03851f64483256a47178c6fbdf45fba0ac2',
+  '62068411b56c28853597970d900a33fcfb7496b2de05bec22e3e29cf24f68060',
+  '25c17be223abaa8bef8d6b171165eb359cd6ef57eac5d9e914a269c414e63983',
+  'b3b3f1e2c73ae510cdcb11786f2191a8b980f01ebc46af5929d424188d9f7d67',
+  'f14917e60af190a088bd3255b8e494286ba77ee4848b8932e75e4873dc3f1863',
+  '305afd83b1f00e3bd3800aff3f3f4c5141201da8785e759262b9d41f0b0e2170',
+  '696f9a1aeb3623f3e18e972944abf720e11996b7f8c031caaa78646e79928232',
+  'fd0bed65ff67e3d4468be094ecb2f2ad1c0f997ef816a37c3100240b8526c3a4',
+  '12e95dafce3f9afcbd815875c2246e0258ee1141efb2cb6fd93e3fafa42f5f64',
+  'ae66edc387d9706cd783fd2f4e3843763d25b3ea10bc977199f4b3ee50eb4187',
+  '64d929e28d955b8fa9e7180d6a231ac8f6263f2d72f02944d68cd64bc1a1605d',
+  'f0838ee3a5148a04901abe84a87cc97e0ce644b6329f2f772e496ecf97c4ecdd',
+  'be5c892d10be59be7487250ad8bbe2654c32e7d7f73a517eec3f8c5e00753d90',
+  '4f3d00439c11542b0ed4503b9b34c9b60bffa2eafe17560bcda244fb5611d13a',
+  '63aac61b44c983d0a252f3fa7dddd082c9997386e77d8329c4fc3099be75f2be',
+  '8c7efdfb57231bbaa459be69dc7d1bfd3583237b976226cd7402de58ccbca00f',
+  'e17456c9a25d5c7378f498645455f19f5474c5f557bbfa0cd7c6dc77b0ecba8a',
+  '6064a7a3e4d3d7486ae69e060d227a92ef7687ebcebd6583aefbb8d81633777a',
+  '70f1715fdf5773d4f990f502ca52915490d2c3a922d5ef26212d166dfd055f87',
+  'e1b31a2f1d231f2359cbfab624f05e0b65622f5a13b9a2a91eab302169f30d4d',
+  '0dfd8363c19e3b6d234fb8784dcaea79efc8d614dd0570e28d664179207d7b21',
+  'a3b52b3f0562f0c81216c9769d39fb9d868f7e50f35ca2b5b27fc8789a6d96bb',
+  'c0bad2a97dd74dbc7928344f1c7045c3637230ccfa5d2344fe7498df9cddf7ce',
+  '7856907543e71730615dce6586a53b0e252604df5a0b9406d91448ee77c6cac2',
+  '24a21b422fb103495ae46a19ccaeaca3a12295d463db0848bbb7f327ebe25126',
+  'a084b8a859c7194eae70a867eebf055caa2b1269118347ac52d4c295335a3af0',
+  '7798ace78bcf077c4793d9559ce365574e843af947e217378e75aee596de7985',
+  'e4816e0a370759f6b47408d044171845373f43385bec67a547c2dcd21f5b085d',
+  '7ff23644ed197eca7a422af902b7a0b536699921ca47b23223d87c1f48247c6a',
+  'e17bd9c7c83691ef4880468c4b8f4acfc5f66aee0249a5116204650797713666',
+  '2467c814c0de5e0d40e83f04a456d3a58ae3c1fe0fa2b20454aa3bc7623f6bcf',
+  'e7edddd8c17f051daddf7fdd5a6ad176ac5445e69909cc1296c24e8af379ba77',
+  '1a1f50afde49e1231205ce46a652d77b331084e95d0d7a44a3f4397707054d40',
+  '5aca992407ef58d98ca63969eab5be7a22a3515335d3dad825c679310d32947b',
+  'f013b02e7cba1b7a2d404f2dba2275492175c4727ae621e2e2fa1d431c009bbe',
+  '1b5a1fb287cacef8dea8bbb4ce1e8d6ebb3bb43944603f49ea7ca842adee944e',
+  '094d46c3eec2755eac541f74223ebf8b384bc5773ef659572b284eccea8074f8',
+  'c7fcdce6d49a7a5c6ba9c29a953e859bd74933d4a80b4d629f8bbfc54d229fd3',
+  'b08cf3943389d68bd31675884b38ddfe856774fdbe1195a21beca6f7a7f9c796',
+  '2f1cc09e49130f99e147552f33150dc37510fbebbb22047427bfaf6351c109ef',
+  '7c03a27005ab113de4195dc534104227dedfdac5bf4913b5d261707e032bc9a5',
+  'ef253e23fde8160027d60c357261491940dd18d0012d1a9420c73f3a2ee7568c',
+  '87caf85c1562dd398116e6938da282f1f19d95220452e73def5439c728856a18',
+  'd5314569bd10cf7a27c7cba3af91464415e737813052e4cb0e6a2575e414b246',
+  '6038e1ed0cfd08df910ccd21dfb76ca8e0807b6a42949d5613b3b55671501c38',
+  '7e6152fa510b988e38faeb517f545a02cfe81f782f96500b68c86ab08130d709',
+  '097caed65db7217b11ce05050137e2ef3c2feb71d2c4cccb85342a0a837d03d1',
+  '19f43c23d3a2f7a8b7698e7ed5441184a01e37ac511b928abbc5999031f02d61',
+  '9acad431d1b28e3f7cc814aef075e368f79e13c1d1152ee9063b57902d9c4d1e',
+  'ddc1e103fdd74facacd75256ca757bac71e586ea27c04451e4017c161de5e7fa',
+  '95fbe3f859826767226ff5e689934f5f7b4178f12e948e83ba0c35aba7f2f4a4',
+  '2b25e27415eb80b1ce80998707f1fafe57f42641de697f8cd924e25b87604257',
+  '2bf6c8738168116c69d5fd36a231c85e477aef8dd3e43f1e08172c276259883e',
+  '437dbc69606a176d7975b6411b930f0cdd0db0ef78e63e9ff367cd81b63f0e1e',
+  '5069c9954b1b3528ca8870dca8daf6f1551312d7c7f7a2800e741c5cfa9ef0c5',
+  'eeff8bee87be6ff9b3cce79cc9e685bad6b4165db07166eccc4b7867d4af3bf2',
+  '8af2a8a020266c7e9f98375b3dfb42c8991981290b4f287ec73507d4f67160ca',
+  '1d6b1f0165d0aa73a4ff4dd6d465609bfdf273ee3f74c8c23a930316e05830aa',
+  'd711ca293e9465029bd978023e6f33288d3d17765c4d0e62d829b3426e62f0b6',
+  '3a75b49c43f20b2f4dd03a58a0b327f1dce8bb094b241d3543c7d819c86cf08d',
+  'd24c8a4ffed6cfa4b751fa7aab6e07242162416470fb5eb2dd0919210ed58ef1',
+  '0afa6343f3efb9af4731e571484369a8efb66cc4d8f97ebab90c4502287e7c54',
+  'c33d7b6a0df898313a5c935caffafb48779ff7c2c35e5a5708195f2ee22147a6',
+  '4f33b72bd1781fb1d630a6cd1df034dd7e8be4ac929187b0727ffcd48128271c',
+  '85f4d5107c6ab9080e9c9991ceaca76e4628e1e049c9ba3e1de2b71d045b04b4',
+  'bfdd368be0606dc5be3a9b21e9f9703c45742ae76f94bf997c6a1bf7cbdbb80e',
+  '723b6855c1fc732bc17cbe9623372b9aac1de3f06c2ed571a55cba2de0c9ee93',
+  'ba1e960ab1fb46463dff899bcb5a23ddda0c2e58bc492de7bc6ff7b8efc8c8ee',
+  '1c3efb40007c5032c5da874ebef1305681ccbc7786bd1bbb736ff49befb64a02',
+  '8e4ce92302f3a3c6eee1a22a52dfb4ce0a7031394cab20f3fe1f1ebd685f7843',
+  '6fa16ad6606857e2b378850f101668b55547e5852b833eb464c94cc3b739c76f',
+  'cd2e0caa4281221031e25006c54c201473de04fba5facfebf6c61368b56cabc8',
+  'dd4da2df6b2d98a33e855d2a85efd270e0f2ef4ee0b418f67f6c80345136ac25',
+  'e39d4103686f4133d89a269b84be6c193042dae552237bc7111fc91f7a7e4b55',
+  '4ab2cfa41c7fbc8fc907c8120d16d796aacc11af49412b7b75e9467f16f671bb',
+  '10ab0a17b71f169ccb1dfc4f62fbfb050142d2372891f9666fe58d11608adfa2',
+  '8731ed517e7976d0df9f46c5eb93bc264089afe3f4240af532f956ad84e262a0',
+  '03e7927cdb34804620e41aa40bfe97bdeebffde002e58bece9f7de878c1affe7',
+  'd174aca1055453b27e5ffff6b9b0e24379e1e77f68dd7f8a3629b1da45c88d72',
+  '0c0244ba4267715c0586631a4ccd712fe76db49fd6f0ff1c2b1cc1718e494099',
+  '6dc1ab79d2070fd2e40e9eb3132d47746dc7a428aed8926132dd8e346136fd9a',
+  '18a4a6085f2d3276744e7a552097ff9a277575ed74c47e6e94eee17cd677f3bc',
+  'ab2190bcc5dfd75fc91141659653a8763365ac9aa7b909b5b3018e6ac15aa988',
+  '7168de398a7a71c01e9cc8adac64b6d94153c6696368dbf44f118a0e62f1ae9e',
+  '75e8f60b3333113f3970de2b3f1447039a7cfeae58e1e9a2158f9b2af8386c44',
 ]
 const ADMIN_CODE_HASH = 'd8d29ce91917f861eeb68a86562bb2c152bb0b713a86586d33ece39ef219bf8a'
 
@@ -308,6 +411,44 @@ function themDuLieuMau() {
     sheet.appendRow(['', SAMPLE_CODE, '', 'Dữ liệu mẫu', `mau-${index}`, Math.round(seconds / 6) / 10, seconds, 'Có'])
   }
   console.log(`Đã thêm ${SAMPLE_COUNT} lượt mẫu.`)
+}
+
+// Chạy tay một lần: thêm SAMPLE_COUNT lượt mẫu chơi lâu (ngẫu nhiên 2 – 4 giờ) vào tab "Thời gian chơi - P1",
+// Lượt chơi "mau-dai-1"… Đã có các lượt này thì không thêm nữa. xoaDuLieuMau xoá cả các lượt này (cùng mã "Mẫu").
+function themDuLieuMauDai() {
+  const sheet = productSheet('p1')
+  const hasSamples = sheet
+    .getDataRange()
+    .getValues()
+    .some((row) => row[1] === SAMPLE_CODE && String(row[4]).indexOf('mau-dai-') === 0)
+  if (hasSamples) {
+    console.log('Tab đã có lượt mẫu 2 – 4 giờ, không thêm nữa.')
+    return
+  }
+  for (let index = 1; index <= SAMPLE_COUNT; index++) {
+    const seconds = Math.round((120 + Math.random() * 120) * 60)
+    sheet.appendRow(['', SAMPLE_CODE, '', 'Dữ liệu mẫu', `mau-dai-${index}`, Math.round(seconds / 6) / 10, seconds, 'Có'])
+  }
+  console.log(`Đã thêm ${SAMPLE_COUNT} lượt mẫu 2 – 4 giờ.`)
+}
+
+// Chạy tay một lần: thêm SAMPLE_COUNT lượt mẫu chơi rất lâu (ngẫu nhiên 7 – 8 giờ) vào tab "Thời gian chơi - P1",
+// Lượt chơi "mau-7-8h-1"… Đã có các lượt này thì không thêm nữa. xoaDuLieuMau xoá cả các lượt này (cùng mã "Mẫu").
+function themDuLieuMau78() {
+  const sheet = productSheet('p1')
+  const hasSamples = sheet
+    .getDataRange()
+    .getValues()
+    .some((row) => row[1] === SAMPLE_CODE && String(row[4]).indexOf('mau-7-8h-') === 0)
+  if (hasSamples) {
+    console.log('Tab đã có lượt mẫu 7 – 8 giờ, không thêm nữa.')
+    return
+  }
+  for (let index = 1; index <= SAMPLE_COUNT; index++) {
+    const seconds = Math.round((420 + Math.random() * 60) * 60)
+    sheet.appendRow(['', SAMPLE_CODE, '', 'Dữ liệu mẫu', `mau-7-8h-${index}`, Math.round(seconds / 6) / 10, seconds, 'Có'])
+  }
+  console.log(`Đã thêm ${SAMPLE_COUNT} lượt mẫu 7 – 8 giờ.`)
 }
 
 // Chạy tay khi đã có đủ lượt chơi thật: xoá mọi hàng mã "Mẫu" trong tab "Thời gian chơi - P1"
