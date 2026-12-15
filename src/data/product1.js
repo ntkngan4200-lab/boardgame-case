@@ -197,7 +197,12 @@ const questions = {
 // hints: [] = không có gợi ý (ẩn nút Gợi ý); mỗi lần bấm "Gợi ý" mở thêm 1 mục theo thứ tự.
 const falseAnswers = {
   'p1/o1/q2': {
-    claim: 'Tổ hợp bằng chứng chưa chứng minh trực tiếp mục đích Phạm Thùy Chi đến Khách sạn Mai Hoa. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+    // Chọn đúng một phần (theo số bằng chứng đúng) thì báo "Chỉ 1/2…"; còn lại (0 đúng, mở trực tiếp trang) dùng default
+    claims: {
+      1: 'Chỉ 1/2 bằng chứng được chọn chứng minh trực tiếp mục đích Phạm Thùy Chi đến Khách sạn Mai Hoa. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+      default:
+        'Tổ hợp bằng chứng chưa chứng minh trực tiếp mục đích Phạm Thùy Chi đến Khách sạn Mai Hoa. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+    },
     hints: [],
   },
   'p1/o2/q1': {
@@ -205,7 +210,12 @@ const falseAnswers = {
     hints: [],
   },
   'p1/o2/q2': {
-    claim: 'Tổ hợp bằng chứng chưa chứng minh trực tiếp Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+    claims: {
+      1: 'Chỉ 1/3 bằng chứng được chọn chứng minh trực tiếp Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+      2: 'Chỉ 2/3 bằng chứng được chọn chứng minh trực tiếp Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+      default:
+        'Tổ hợp bằng chứng chưa chứng minh trực tiếp Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+    },
     hints: [
       // Gợi ý 1 khoá bằng câu hỏi phụ. Đáp án: Dũng, Dũng Ngã Sáu, Vũ Văn Dũng, Văn Dũng
       // (hash "p1-o2-q2:goi-y-1:<cụm từ>", câu trả lời chứa cụm "dung" là đúng).
