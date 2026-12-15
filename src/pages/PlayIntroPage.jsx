@@ -29,7 +29,11 @@ export function PlayIntroPage() {
             <p className="mt-6">
               Nhưng nếu chưa biết bắt đầu từ đâu,
               <br />
-              đừng lo, Kính Lúp sẽ đồng hành cùng bạn nhé.
+              đừng lo, Kính Lúp sẽ đồng hành cùng bạn.
+            </p>
+            {/* Nhắc người chơi giữ kín phong bì cuối */}
+            <p className="mt-6 font-bold">
+              Lưu ý: Bạn đừng mở phong bì “Sự thật” cho đến khi đã hoàn thành vụ án nhé.
             </p>
           </header>
 
