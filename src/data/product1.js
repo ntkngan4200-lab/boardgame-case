@@ -155,16 +155,20 @@ const questions = {
     stage: 'Giai đoạn 2',
     heading: 'Hung thủ đã sát hại Phạm Thùy Chi',
     backTo: '/p1/o1/giai-thich',
-    options: [
-      { id: 'tran-trung-duc', label: 'Trần Trung Đức' },
-      { id: 'banh-thu-cuc', label: 'Bành Thu Cúc' },
-      { id: 'vu-van-dung', label: 'Vũ Văn Dũng' },
-      { id: 'tran-chi-linh', label: 'Trần Chi Linh' },
+    // Câu tự điền (trước đây là chọn 1 trong 4 nghi phạm). Đúng khi câu trả lời có chữ "Linh",
+    // vd. Trần Chi Linh, Chi Linh, Linh: hash "p1-o2-q1:hung-thu:linh". Sai thì báo ngay dưới ô, không chuyển trang.
+    type: 'text',
+    fields: [
+      {
+        id: 'hung-thu',
+        label: 'Hung thủ:',
+        note: 'Đáp án tối đa 3 chữ.',
+        phraseHashes: ['69fea2c64fb7890d15751adc08d188ba75f70d05ae9ea668d3128be79c332a32'],
+        wrong: 'Người này không phải là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+      },
     ],
-    answerHash: '72b9198b78b15e9bc85a9b1a039fbada40c37ded63f778d0c4cf198e507fb6be',
     next: {
       correct: '/p1/o2/q2',
-      wrong: '/p1/o2/q1/sai',
     },
   },
   'p1/o2/q2': {
