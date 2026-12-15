@@ -6,7 +6,7 @@ import reflection from '../assets/access/access-reflection.webp'
 // Access Page của từng sản phẩm: ảnh bìa + ô nhập mã truy cập.
 // codeHashes = SHA-256 của "<productId>:<mã viết hoa>", tạo bằng:
 //   printf 'p1:3590' | shasum -a 256
-// Mã lấy từ Google Sheet "Code game" (50 bộ đầu + 103 bộ tiếp theo). adminCodeHash: mã Admin, vào trang câu hỏi là đã điền sẵn đáp án.
+// Mã lấy từ Google Sheet "Code game" (50 bộ đầu + 103 bộ tiếp theo; đã khoá 3590, 5052, 5594). adminCodeHash: mã Admin, vào trang câu hỏi là đã điền sẵn đáp án.
 // finalPath: trang cuối của vụ án — đồng hồ chơi dừng ở đây; lần nhập mã sau chọn Tiếp tục (xem lại) hoặc Chơi mới.
 // summaryPath: trang Tóm tắt sau trang cuối (thời gian chơi + so sánh với các nhóm khác).
 const accessPages = {
@@ -28,9 +28,6 @@ const accessPages = {
       alt: 'Poster vụ án Phạm Thùy Chi: cô gái mặc váy đi trên con phố đêm ướt mưa, cạnh Khách sạn Mai Hoa',
     },
     codeHashes: [
-      'cc6f3ababb8998e6efb480170407488ea260379dde5c649b80ef616e34db5ca6',
-      'b5ee893b5970422f4fd8b246afd3ca0819ec26cab17fcae27b410d89997999be',
-      'ceb68db10fd2f5d80746b7cf0dd06b002f39c8c3eae042bbf5d77792e3185db7',
       '37d598c677309e68c7639b00c557e16a2ed1da03cb510fb7b18043628d6eb363',
       'fe7e6055b71a751dff944730d83f04a9887a76e2f777dec94d6aa6ee83e88a7e',
       '4ff10289e247e6d512f7ee12c7972c70cbbca1a4ca1117253f8ef5f3afea96a0',

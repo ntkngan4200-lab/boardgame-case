@@ -66,9 +66,6 @@ const MAX_RESULT_SECONDS = 7 * 24 * 60 * 60
 
 // SHA-256 của "p1:<mã>" — giống codeHashes / adminCodeHash trong src/data/access.js (không để mã gốc trong mã nguồn)
 const CODE_HASHES = [
-  'cc6f3ababb8998e6efb480170407488ea260379dde5c649b80ef616e34db5ca6',
-  'b5ee893b5970422f4fd8b246afd3ca0819ec26cab17fcae27b410d89997999be',
-  'ceb68db10fd2f5d80746b7cf0dd06b002f39c8c3eae042bbf5d77792e3185db7',
   '37d598c677309e68c7639b00c557e16a2ed1da03cb510fb7b18043628d6eb363',
   'fe7e6055b71a751dff944730d83f04a9887a76e2f777dec94d6aa6ee83e88a7e',
   '4ff10289e247e6d512f7ee12c7972c70cbbca1a4ca1117253f8ef5f3afea96a0',
