@@ -116,14 +116,18 @@ export function TextQuestion({ productId, question }) {
   )
 }
 
-// Ô "Gợi ý (1)" luôn hiện dưới câu hỏi: bấm vào hiện câu hỏi phụ, trả lời đúng mới mở nội dung gợi ý (lưu theo mã truy cập)
+// Ô "Gợi ý (1)" luôn hiện dưới câu hỏi. Có câu hỏi phụ (hint.phraseHashes): bấm vào hiện câu hỏi phụ, trả lời đúng mới
+// mở nội dung gợi ý (lưu theo mã truy cập). Không có câu hỏi phụ: bấm vào là hiện gợi ý luôn.
 function QuestionHint({ productId, question }) {
   const { hint } = question
+  const gated = Boolean(hint.phraseHashes)
   const panelId = useId()
   const [unlocked, setUnlocked] = useState(
-    () => getSavedSelection(productId, hintGateKey(question, hint)).length > 0,
+    () => !gated || getSavedSelection(productId, hintGateKey(question, hint)).length > 0,
   )
-  const [open, setOpen] = useState(unlocked)
+  const [open, setOpen] = useState(gated && unlocked)
+  // Gợi ý đã được xem: có câu hỏi phụ thì tính từ lúc trả lời đúng, không có thì từ lần bấm mở đầu tiên
+  const [seen, setSeen] = useState(gated && unlocked)
 
   return (
     <div className="mx-auto mt-8 max-w-3xl">
@@ -133,9 +137,12 @@ function QuestionHint({ productId, question }) {
           className="pill-button pill-button--light min-w-40 px-8"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => setOpen((current) => !current)}
+          onClick={() => {
+            setOpen((current) => !current)
+            if (!gated) setSeen(true)
+          }}
         >
-          Gợi ý ({unlocked ? 0 : 1})
+          Gợi ý ({seen ? 0 : 1})
         </button>
       </div>
 
@@ -147,7 +154,10 @@ function QuestionHint({ productId, question }) {
               <p className="hint-note__text">{hint.text}</p>
             </>
           ) : (
-            <HintGate productId={productId} question={question} gate={hint} onUnlock={() => setUnlocked(true)} />
+            <HintGate productId={productId} question={question} gate={hint} onUnlock={() => {
+                setUnlocked(true)
+                setSeen(true)
+              }} />
           )}
         </div>
       ) : null}

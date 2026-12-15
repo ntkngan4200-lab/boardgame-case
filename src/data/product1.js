@@ -1,3 +1,5 @@
+import bao0310Image from '../assets/evidence/bao-03-10.webp'
+import bao0610Image from '../assets/evidence/bao-06-10.webp'
 import cauThangImage from '../assets/evidence/cau-thang-dang-sua.webp'
 import cctvSanhImage from '../assets/evidence/cctv-sanh-21g00.webp'
 import cctvThangMayImage from '../assets/evidence/cctv-thang-may-22g00.jpg'
@@ -20,7 +22,7 @@ const caseDocuments = [
   'Biên bản Khám nghiệm Hiện trường',
   'Bản vẽ Mặt bằng Khách sạn Mai Hoa',
   'Bài báo ngày 03/10/2026',
-  'Bài báo ngày 04/10/2026',
+  null, // STT 6: Bài báo ngày 04/10/2026, đã bỏ khỏi danh sách (giữ chỗ để id các mục sau không đổi)
   'Bài báo ngày 06/10/2026',
   'Bài báo ngày 10/10/2026',
   'Ảnh nhận dạng nghi phạm - Lê Văn Út',
@@ -54,11 +56,14 @@ const caseDocuments = [
 ]
 
 // id "tl-<STT 2 chữ số>", number = STT trong tab Hồ sơ. Hai giai đoạn dùng chung danh sách.
-export const caseDocumentOptions = caseDocuments.map((label, index) => ({
-  id: `tl-${String(index).padStart(2, '0')}`,
-  number: index,
-  label,
-}))
+// Mục null đã bị bỏ: không hiện nhưng vẫn giữ STT, nên id và đáp án đúng (answerHash) không đổi.
+export const caseDocumentOptions = caseDocuments
+  .map((label, index) => ({
+    id: `tl-${String(index).padStart(2, '0')}`,
+    number: index,
+    label,
+  }))
+  .filter((option) => option.label !== null)
 
 const questions = {
   'p1/o1/q1': {
@@ -70,7 +75,7 @@ const questions = {
     fields: [
       {
         id: 'muc-dich',
-        label: 'Mục đích là gì?',
+        label: 'Mục đích:',
         note: 'Đáp án là động từ, tối đa 3 chữ.',
         // Đúng khi câu trả lời có chứa một cụm từ được chấp nhận (bỏ dấu, không phân biệt hoa thường),
         // vd. buôn lậu, hàng lậu, hàng cấm, buôn bán trái phép, smuggling. Xem textAnswer.js để tạo thêm hash.
@@ -95,7 +100,8 @@ const questions = {
       },
       {
         id: 'mat-hang',
-        label: 'Mặt hàng nào?',
+        label: 'Mặt hàng:',
+        note: 'Đáp án tối đa 5 chữ.',
         // vd. thuốc lá điện tử, thuốc điện tử, vape, pod, e-cigarette
         phraseHashes: [
           'c573a71aafe4cb0215f80fd04887d49c4cbb6cb60f9de40733b98197eb7ade3e',
@@ -114,19 +120,10 @@ const questions = {
         wrong: 'Phạm Thùy Chi không buôn lậu mặt hàng này. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
       },
     ],
-    // Ô "Gợi ý (1)" luôn hiện dưới câu hỏi. Bấm vào phải trả lời đúng câu hỏi phụ mới mở được gợi ý.
-    // Đáp án câu hỏi phụ: dãy 12102006, 12 10 2006 (ký tự ngăn cách bất kỳ) hoặc KQ12102006, hash như phraseHashes với fieldId 'goi-y-1'.
+    // Ô "Gợi ý (1)" luôn hiện dưới câu hỏi, bấm vào là mở gợi ý (không còn câu hỏi phụ).
+    // Muốn có lại câu hỏi phụ: thêm id, label, phraseHashes, wrong (xem gate ở falseAnswers 'p1/o2/q2').
     hint: {
-      id: 'goi-y-1',
-      label: 'Dãy số nào trông giống ngày sinh nhưng không được ghi nhận ở các mục liên quan đến ngày tháng và ngày sinh?',
-      phraseHashes: [
-        '4c93698da44dcd91495a4167a1e73dd6b98f5db60e802c5bba8cde27e9238ad7',
-        '0f64c64ced60573d8814d846532d8f736c5db9b2429d56770ca49daec931c04d',
-        // nguyên số seri trên tờ tiền: KQ12102006
-        'fd22e641b2652cf13ae1d26243d0f9d79617fec7493a665c2af937f2be545f68',
-      ],
-      wrong: 'Chưa chính xác. Hãy quan sát kỹ các dãy số trong vật chứng.',
-      text: 'Tại sao các bài báo "ngẫu nhiên" lại xuất hiện trong phòng 404? Hãy để ý đến ngày phát hành của các số báo đó.',
+      text: 'Các bài báo không xuất hiện một cách ngẫu nhiên trong phòng 404. Hãy để ý đến ngày phát hành của các số báo đó.',
     },
     backTo: '/p1/huong-dan',
     next: {
@@ -240,18 +237,35 @@ const explanations = {
     // nội dung giải mã từ giấy ghi chú gom vào một tờ giải thích, dây đỏ nối chi tiết với dòng tương ứng
     wall: {
       description:
-        'Bức tường bằng chứng: Ảnh vật chứng tại hiện trường 1 trong Biên bản Khám nghiệm Hiện trường và Ảnh trích xuất camera Sảnh lúc 21g00 ghim trên bảng. Nội dung giải mã giấy ghi chú số 3 được chép trên một tờ giải thích. Giấy ghi chú được khoanh đỏ và nối tới dòng "4 0 4 Mai Hoa, 21 giờ ngày 9 tháng 10"; chiếc nhẫn đỏ số 2 nối tới dòng "nhẫn đỏ"; bàn tay có hình xăm của người đàn ông trong camera nối tới dòng "từ hình xăm trên tay". Dòng "thuốc lá điện tử" nối với dòng "nhận 1 kiện hàng", và từ giữa sợi dây đó một nhánh nối xuống chiếc túi người đàn ông xách trong camera.',
+        'Bức tường bằng chứng: Bài báo ngày 03/10/2026 và Bài báo ngày 06/10/2026 (đã đánh số dòng) ghim phía trên, dùng để giải mã giấy ghi chú. Ảnh vật chứng tại hiện trường 1 trong Biên bản Khám nghiệm Hiện trường và Ảnh trích xuất camera Sảnh lúc 21g00 ghim trên bảng. Nội dung giải mã giấy ghi chú số 3 được chép trên một tờ giải thích. Giấy ghi chú được khoanh đỏ và nối tới dòng "4 0 4 Mai Hoa, 21 giờ ngày 9 tháng 10"; chiếc nhẫn đỏ số 2 nối tới dòng "nhẫn đỏ"; bàn tay có hình xăm của người đàn ông trong camera nối tới dòng "từ hình xăm trên tay". Dòng "thuốc lá điện tử" nối với dòng "nhận 1 kiện hàng", và từ giữa sợi dây đó một nhánh nối xuống chiếc túi người đàn ông xách trong camera.',
       items: [
+        // Hai bài báo dùng để giải mã giấy ghi chú (Drive › Bản in › "A4100_Trắng_Màu_1_75 bộ"), số dòng đỏ đếm liên tục
+        // qua hai cột, không tính tiêu đề: vd. 0310.3.9 = báo 03/10, dòng 3, từ thứ 9
         {
+          id: 'bao-03-10',
+          src: bao0310Image,
+          ratio: 1400 / 955,
+          frame: 'photo',
+          caption: 'Bài báo ngày 03/10/2026',
+        },
+        {
+          id: 'bao-06-10',
+          src: bao0610Image,
+          ratio: 1400 / 939,
+          frame: 'photo',
+          caption: 'Bài báo ngày 06/10/2026',
+        },
+        {
+          // Drive › Bản in › "A4100_Trắng_Màu_2_150 bộ" trang 2
           id: 'vat-chung',
           src: vatChungImage,
-          ratio: 1600 / 982,
+          ratio: 1600 / 972,
           frame: 'photo',
           caption: 'Ảnh vật chứng tại hiện trường 1',
           marks: [
             // Giấy ghi chú số 3: khoanh cả tờ (bầu dục ngang)
-            { id: 'giay-ghi-chu', u: 0.349, v: 0.717, r: 0.2, aspect: 0.8 },
-            { id: 'nhan-do', u: 0.093, v: 0.62, r: 0.045, ring: 0.035, lensAngle: 120 },
+            { id: 'giay-ghi-chu', u: 0.356, v: 0.712, r: 0.21, aspect: 0.73 },
+            { id: 'nhan-do', u: 0.103, v: 0.615, r: 0.045, ring: 0.035, lensAngle: 120 },
           ],
         },
         {
@@ -259,8 +273,9 @@ const explanations = {
           id: 'giai-ma',
           frame: 'card',
           lines: [
-            { text: '4 0 4 Mai Hoa', anchors: [{ id: 'dong-mai-hoa', side: 'left', span: 2 }] },
-            { text: '21 giờ ngày 9 tháng 10' },
+            { text: '4 0 4 Mai Hoa', anchors: [{ id: 'dong-mai-hoa', side: 'left', span: 3 }] },
+            { text: '21 giờ' },
+            { text: 'ngày 9 tháng 10' },
             { text: 'nhẫn đỏ', gap: true, anchors: [{ id: 'dong-nhan', side: 'left' }] },
             { text: 'nhận 1 kiện hàng', anchors: [{ id: 'dong-kien-hang', side: 'right' }] },
             {
@@ -296,7 +311,7 @@ const explanations = {
       layouts: {
         wide: {
           width: 1000,
-          height: 840,
+          height: 1220,
           captionSize: 14,
           cardFont: 21,
           strokeWidth: 2.4,
@@ -304,14 +319,16 @@ const explanations = {
           lensRadius: 46,
           lensGap: 30,
           place: {
-            'vat-chung': { x: 50, y: 50, w: 480, rotate: -1.5 },
-            'giai-ma': { x: 610, y: 70, w: 320, rotate: 1 },
-            'cctv-sanh': { x: 380, y: 450, w: 480, rotate: 1.5 },
+            'bao-03-10': { x: 50, y: 50, w: 430, rotate: -1 },
+            'bao-06-10': { x: 520, y: 60, w: 430, rotate: 1.2 },
+            'vat-chung': { x: 50, y: 430, w: 480, rotate: -1.5 },
+            'giai-ma': { x: 610, y: 450, w: 320, rotate: 1 },
+            'cctv-sanh': { x: 380, y: 830, w: 480, rotate: 1.5 },
           },
         },
         tall: {
           width: 600,
-          height: 1390,
+          height: 2250,
           captionSize: 17,
           cardFont: 27,
           strokeWidth: 3,
@@ -319,9 +336,11 @@ const explanations = {
           lensRadius: 56,
           lensGap: 34,
           place: {
-            'vat-chung': { x: 30, y: 50, w: 540, rotate: -1.5, marks: { 'nhan-do': { lensAngle: 90 } } },
-            'giai-ma': { x: 100, y: 470, w: 400, rotate: 1 },
-            'cctv-sanh': { x: 30, y: 980, w: 540, rotate: 1.5 },
+            'bao-03-10': { x: 30, y: 50, w: 540, rotate: -1 },
+            'bao-06-10': { x: 30, y: 480, w: 540, rotate: 1.2 },
+            'vat-chung': { x: 30, y: 910, w: 540, rotate: -1.5, marks: { 'nhan-do': { lensAngle: 90 } } },
+            'giai-ma': { x: 100, y: 1330, w: 400, rotate: 1 },
+            'cctv-sanh': { x: 30, y: 1840, w: 540, rotate: 1.5 },
           },
           // Điện thoại: camera nằm dưới tờ giải thích nên dây hình xăm vòng qua mép trái thẻ, nhánh kiện hàng vòng qua mép phải
           strings: [
@@ -338,12 +357,12 @@ const explanations = {
     note: {
       label: 'Ghi chú điều tra',
       lines: [
-        'Giải mã theo quy tắc **[Ngày báo . Số dòng . Vị trí từ . Vị trí chữ cái]**, đối chiếu với các bài báo ngày **03/10, 04/10 và 06/10**.',
+        'Giải mã theo quy tắc **[Ngày báo . Số dòng . Vị trí từ . Vị trí chữ cái]**, đối chiếu với các bài báo ngày **03/10 và 06/10**.',
         'Kết quả cho thấy tờ giấy thực chất là một thông báo hẹn giao hàng:',
         '- Thời gian, địa điểm: **21g00 ngày 09/10, phòng 404 Khách sạn Mai Hoa**',
         '- Người nhận: "Nhẫn đỏ", tức **Phạm Thùy Chi**',
         '- Người gửi: "Hình xăm trên tay", tức **người đàn ông lạ mặt**',
-        '- Hàng hóa: **1 kiện hàng có thuốc lá điện tử lậu**',
+        '- Hàng hóa: **1 kiện hàng có thuốc lá điện tử**',
         '→ Kết luận bước đầu: **Phạm Thùy Chi thuộc đường dây buôn lậu thuốc lá điện tử.**',
       ],
     },
