@@ -158,6 +158,7 @@ function QuestionHint({ productId, question }) {
 function TextField({ field, index, inputRef, value, onChange, result, checking }) {
   const inputId = useId()
   const messageId = useId()
+  const noteId = useId()
   const message = {
     correct: 'Chính xác!',
     missing: 'Hãy điền đáp án trước khi xác nhận.',
@@ -169,6 +170,12 @@ function TextField({ field, index, inputRef, value, onChange, result, checking }
       <h2 className="text-center font-display text-3xl tracking-wide text-maroon sm:text-4xl">
         <label htmlFor={inputId}>{field.label}</label>
       </h2>
+      {/* Lưu ý về dạng đáp án, vd. "Đáp án là động từ, tối đa 3 chữ" */}
+      {field.note ? (
+        <p id={noteId} className="mt-3 text-center text-sm font-semibold italic text-maroon/75">
+          Lưu ý: {field.note}
+        </p>
+      ) : null}
       <input
         ref={inputRef}
         id={inputId}
@@ -182,7 +189,7 @@ function TextField({ field, index, inputRef, value, onChange, result, checking }
         readOnly={checking}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={result === 'wrong'}
-        aria-describedby={messageId}
+        aria-describedby={field.note ? `${noteId} ${messageId}` : messageId}
       />
       <p
         id={messageId}

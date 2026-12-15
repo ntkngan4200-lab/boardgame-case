@@ -71,6 +71,7 @@ const questions = {
       {
         id: 'muc-dich',
         label: 'Mục đích là gì?',
+        note: 'Đáp án là động từ, tối đa 3 chữ.',
         // Đúng khi câu trả lời có chứa một cụm từ được chấp nhận (bỏ dấu, không phân biệt hoa thường),
         // vd. buôn lậu, hàng lậu, hàng cấm, buôn bán trái phép, smuggling. Xem textAnswer.js để tạo thêm hash.
         phraseHashes: [
