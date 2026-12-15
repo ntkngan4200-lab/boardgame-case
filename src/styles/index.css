@@ -889,6 +889,14 @@
     }
   }
 
+  /* Chữ cần chú ý trong câu thông báo: nét bút dạ quang vàng dưới chữ, chữ đậm hơn */
+  .text-highlight {
+    @apply rounded-sm px-1 font-extrabold text-maroon;
+    background: linear-gradient(transparent 30%, rgb(232 178 52 / 0.7) 30%, rgb(232 178 52 / 0.7) 94%, transparent 94%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
   .inline-link {
     font-weight: 700;
     text-decoration: underline;

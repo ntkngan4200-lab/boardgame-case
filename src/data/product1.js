@@ -199,9 +199,9 @@ const falseAnswers = {
   'p1/o1/q2': {
     // Chọn đúng một phần (theo số bằng chứng đúng) thì báo "Chỉ 1/2…"; còn lại (0 đúng, mở trực tiếp trang) dùng default
     claims: {
-      1: 'Chỉ 1/2 bằng chứng được chọn chứng minh trực tiếp mục đích Phạm Thùy Chi đến Khách sạn Mai Hoa. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+      1: 'Chỉ 1/2 bằng chứng được chọn chứng minh ==trực tiếp== mục đích Phạm Thùy Chi đến Khách sạn Mai Hoa. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
       default:
-        'Tổ hợp bằng chứng chưa chứng minh trực tiếp mục đích Phạm Thùy Chi đến Khách sạn Mai Hoa. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+        'Tổ hợp bằng chứng chưa chứng minh ==trực tiếp== mục đích Phạm Thùy Chi đến Khách sạn Mai Hoa. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
     },
     hints: [],
   },
@@ -211,10 +211,10 @@ const falseAnswers = {
   },
   'p1/o2/q2': {
     claims: {
-      1: 'Chỉ 1/3 bằng chứng được chọn chứng minh trực tiếp Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
-      2: 'Chỉ 2/3 bằng chứng được chọn chứng minh trực tiếp Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+      1: 'Chỉ 1/3 bằng chứng được chọn chứng minh ==trực tiếp== Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+      2: 'Chỉ 2/3 bằng chứng được chọn chứng minh ==trực tiếp== Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
       default:
-        'Tổ hợp bằng chứng chưa chứng minh trực tiếp Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
+        'Tổ hợp bằng chứng chưa chứng minh ==trực tiếp== Trần Chi Linh là hung thủ đã sát hại Phạm Thùy Chi. Hãy chú ý kỹ hơn đến các chi tiết được cung cấp.',
     },
     hints: [
       // Gợi ý 1 khoá bằng câu hỏi phụ. Đáp án: Dũng, Dũng Ngã Sáu, Vũ Văn Dũng, Văn Dũng
@@ -246,7 +246,7 @@ const explanations = {
   'p1/o1': {
     stage: 'Giai đoạn 1',
     heading: 'Mục đích Phạm Thùy Chi đến Khách sạn Mai Hoa',
-    conclusion: 'Hai bằng chứng trên đã chứng minh trực tiếp Phạm Thùy Chi đến Khách sạn Mai Hoa để buôn lậu',
+    conclusion: 'Hai bằng chứng trên đã chứng minh ==trực tiếp== Phạm Thùy Chi đến Khách sạn Mai Hoa để buôn lậu',
     // Theo Canva "Web" trang 24: ảnh vật chứng (Biên bản Khám nghiệm Hiện trường) + camera Sảnh 21g00,
     // nội dung giải mã từ giấy ghi chú gom vào một tờ giải thích, dây đỏ nối chi tiết với dòng tương ứng
     wall: {

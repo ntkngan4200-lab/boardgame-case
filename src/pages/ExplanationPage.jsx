@@ -1,3 +1,4 @@
+import { Highlighted } from '../components/Highlighted'
 import { Link, useParams } from 'react-router-dom'
 import { CaseBand } from '../components/CaseBand'
 import { EvidenceWall } from '../components/EvidenceWall'
@@ -18,7 +19,7 @@ export function ExplanationPage() {
       <section className="px-4 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="answer-sheet mx-auto max-w-3xl px-5 py-6 sm:px-12 sm:py-8">
-            <p className="text-balance text-center text-xl font-bold leading-snug sm:text-2xl">{page.conclusion}</p>
+            <p className="text-balance text-center text-xl font-bold leading-snug sm:text-2xl"><Highlighted text={page.conclusion} /></p>
           </div>
 
           {page.wall ? <EvidenceWall wall={page.wall} note={page.note} extra={page.extra} className="mt-10 sm:mt-12" /> : null}

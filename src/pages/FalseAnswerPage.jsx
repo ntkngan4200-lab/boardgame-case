@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { CaseBand } from '../components/CaseBand'
+import { Highlighted } from '../components/Highlighted'
 import { Hints } from '../components/hints/Hints'
 import { getFalseAnswer } from '../data/product1'
 import { ComingSoonPage } from './ComingSoonPage'
@@ -23,7 +24,7 @@ export function FalseAnswerPage() {
       <section className="px-4 py-12 sm:px-8 sm:py-16">
         <div className="answer-sheet mx-auto max-w-3xl px-5 py-8 sm:px-12 sm:py-12">
           <p className="mx-auto max-w-2xl text-balance text-center text-xl font-bold leading-snug sm:text-2xl">
-            {claim}
+            <Highlighted text={claim} />
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
