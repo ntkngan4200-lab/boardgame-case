@@ -28,12 +28,36 @@ function usePlayResult(productId, runId) {
   return result.runId === runId ? result : { status: 'loading' }
 }
 
+// Tên người chơi điền trên thẻ, nhớ theo từng lượt chơi (startedAt) trong phiên trình duyệt
+function usePlayerName(productId, runId) {
+  const key = `kinh-lup:ten:${productId}:${runId}`
+  const [state, setState] = useState({ key: null, name: '' })
+  const stored = () => {
+    try {
+      return sessionStorage.getItem(key) ?? ''
+    } catch {
+      return ''
+    }
+  }
+  const name = state.key === key ? state.name : stored()
+  const setName = (value) => {
+    setState({ key, name: value })
+    try {
+      sessionStorage.setItem(key, value)
+    } catch {
+      // không lưu được thì chỉ giữ trong trang
+    }
+  }
+  return [name, setName]
+}
+
 // Trang Tóm tắt sau lời giải Giai đoạn 2: thời gian chơi + nhanh hơn bao nhiêu % số nhóm đã phá vụ án
 export function SummaryPage() {
   const { productId } = useParams()
   const access = getAccessPage(productId)
   const timing = usePlayTiming(productId)
   const result = usePlayResult(productId, timing?.stoppedAt ? timing.startedAt : null)
+  const [name, setName] = usePlayerName(productId, timing?.startedAt)
 
   if (!access) return <ComingSoonPage />
 
@@ -45,10 +69,18 @@ export function SummaryPage() {
       <section className="px-4 py-12 sm:px-8 sm:py-16">
         {timing?.stoppedAt ? (
           <>
-            <SummaryCard title={access.title} elapsed={timing.elapsed} stoppedAt={timing.stoppedAt} result={result} />
+            <SummaryCard
+              title={access.title}
+              elapsed={timing.elapsed}
+              stoppedAt={timing.stoppedAt}
+              result={result}
+              name={name}
+              onNameChange={setName}
+            />
 
             <div className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-4">
               <ShareSheet
+                name={name.trim()}
                 title={access.title}
                 timeText={formatDuration(timing.elapsed)}
                 date={formatDate(timing.stoppedAt)}

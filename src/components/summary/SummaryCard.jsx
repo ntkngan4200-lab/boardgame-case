@@ -26,7 +26,7 @@ function sweepAt(progress, target) {
 
 // Thẻ kết quả tỷ lệ 9:16 (cũng là bố cục của ảnh chia sẻ, xem lib/summaryImage.js).
 // Mọi kích thước tính theo bề rộng thẻ (cqi) nên thẻ co giãn đều trên mọi màn hình.
-export function SummaryCard({ title, elapsed, stoppedAt, result }) {
+export function SummaryCard({ title, elapsed, stoppedAt, result, name, onNameChange }) {
   const totalMinutes = Math.floor(elapsed / 60000)
   const timeProgress = useTimeline(TIME_MS, true)
   const timeDone = timeProgress === 1
@@ -44,7 +44,9 @@ export function SummaryCard({ title, elapsed, stoppedAt, result }) {
         <CaseStamp title={title} date={formatDate(stoppedAt)} landed={timeDone} />
 
         <div className="wrap-card__body">
-          <p className="wrap-card__lead">Bạn đã dành</p>
+          <p className="wrap-card__lead">
+            <NameSlot value={name} onChange={onNameChange} /> <span className="whitespace-nowrap">đã dành</span>
+          </p>
           <p className="wrap-card__time">
             <span className="relative inline-block" aria-hidden="true">
               {timeText}
@@ -63,6 +65,40 @@ export function SummaryCard({ title, elapsed, stoppedAt, result }) {
         <p className="wrap-card__foot">Kính Lúp · Board game phá án</p>
       </div>
     </article>
+  )
+}
+
+export const NAME_MAX = 20
+
+// Ô điền tên ngay tại chỗ chữ "Bạn": để trống thì hiện [ _ ], rê chuột hoặc chạm vào sẽ hiện hướng dẫn.
+// Ô tự giãn theo chữ nhờ một bản sao ẩn nằm chồng cùng ô lưới.
+function NameSlot({ value, onChange }) {
+  const tipId = useId()
+  return (
+    <span className="name-slot">
+      <span className="name-slot__box">
+        <span className="name-slot__mirror" aria-hidden="true">
+          {value || '\u00a0'}
+        </span>
+        <input
+          className="name-slot__input"
+          size={1}
+          value={value}
+          maxLength={NAME_MAX}
+          autoComplete="off"
+          spellCheck={false}
+          aria-label="Tên của bạn hoặc nhóm"
+          aria-describedby={tipId}
+          onChange={(event) => onChange(event.target.value.replace(/\s+/g, ' ').replace(/^ /, ''))}
+          onBlur={(event) => onChange(event.target.value.trim())}
+        />
+      </span>
+      <span id={tipId} role="tooltip" className="name-slot__tip">
+        Điền tên tối đa {NAME_MAX} ký tự.
+        <br />
+        Mặc định sẽ là “Bạn”
+      </span>
+    </span>
   )
 }
 

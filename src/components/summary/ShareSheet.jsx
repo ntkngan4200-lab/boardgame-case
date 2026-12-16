@@ -33,7 +33,7 @@ function download(url) {
 // Nút "Chia sẻ" + hộp thoại chọn nền tảng. Ảnh 9:16 được vẽ sẵn khi mở hộp thoại để lúc bấm nền tảng
 // có thể gọi bảng chia sẻ ngay (Safari chỉ cho mở bảng chia sẻ ngay trong lúc bấm).
 // fasterThan: % nhanh hơn (null khi chưa so sánh được); slowest/fastest: thời gian đã định dạng
-export function ShareSheet({ title, timeText, date, fasterThan, slowest, fastest }) {
+export function ShareSheet({ name, title, timeText, date, fasterThan, slowest, fastest }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -43,6 +43,7 @@ export function ShareSheet({ title, timeText, date, fasterThan, slowest, fastest
       </button>
       {open ? (
         <ShareDialog
+          name={name}
           title={title}
           timeText={timeText}
           date={date}
@@ -56,7 +57,7 @@ export function ShareSheet({ title, timeText, date, fasterThan, slowest, fastest
   )
 }
 
-function ShareDialog({ title, timeText, date, fasterThan, slowest, fastest, onClose }) {
+function ShareDialog({ name, title, timeText, date, fasterThan, slowest, fastest, onClose }) {
   const ranking = fasterThan == null ? null : { fasterThan, slowest, fastest }
   const dialogRef = useRef(null)
   const [image, setImage] = useState(null)
@@ -73,7 +74,7 @@ function ShareDialog({ title, timeText, date, fasterThan, slowest, fastest, onCl
     let active = true
     let url
     const ranked = fasterThan == null ? null : { fasterThan, slowest, fastest }
-    renderSummaryImage({ title, timeText, date, ranking: ranked }).then(
+    renderSummaryImage({ name, title, timeText, date, ranking: ranked }).then(
       (blob) => {
         if (!active) return
         url = URL.createObjectURL(blob)
@@ -88,12 +89,12 @@ function ShareDialog({ title, timeText, date, fasterThan, slowest, fastest, onCl
       active = false
       if (url) URL.revokeObjectURL(url)
     }
-  }, [title, timeText, date, fasterThan, slowest, fastest])
+  }, [name, title, timeText, date, fasterThan, slowest, fastest])
 
   function share(platform) {
     if (!image) return
     const result = ranking ? `, nhanh hơn ${ranking.fasterThan}% số nhóm đã phá vụ án này` : ''
-    const caption = `Nhóm mình đã dành ${timeText} để phá Vụ án ${title}${result}! 🔍 ${platform.handle} #KinhLup #BoardgamePhaAn`
+    const caption = `${name || 'Nhóm mình'} đã dành ${timeText} để phá Vụ án ${title}${result}! 🔍 ${platform.handle} #KinhLup #BoardgamePhaAn`
     navigator.clipboard?.writeText(caption).catch(() => {})
 
     if (canShareFile(image.file)) {

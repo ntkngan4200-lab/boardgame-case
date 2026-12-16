@@ -138,9 +138,10 @@ function roundRect(ctx, x, y, w, h, r) {
 
 /**
  * Vẽ ảnh kết quả, trả về Blob PNG.
+ * name: tên người chơi điền trên thẻ (trống thì là "Bạn")
  * ranking: { fasterThan, slowest, fastest } (chuỗi thời gian đã định dạng) hoặc null khi chưa so sánh được
  */
-export async function renderSummaryImage({ title, timeText, date, ranking }) {
+export async function renderSummaryImage({ name, title, timeText, date, ranking }) {
   await loadFonts()
   const logo = await loadImage(logoSrc)
   const canvas = document.createElement('canvas')
@@ -165,7 +166,15 @@ export async function renderSummaryImage({ title, timeText, date, ranking }) {
   // Khối thời gian: căn giữa theo chiều dọc khi không có khối xếp hạng
   // Khối xếp hạng kết thúc trên mép mộc ở góc phải dưới (mộc không đè vào thời gian nhanh nhất)
   const top = ranking ? 38 * U : 70 * U
-  text(ctx, 'Bạn đã dành', W / 2, top, { font: `600 ${5.2 * U}px ${BODY}` })
+  mixedLine(
+    ctx,
+    [
+      [name || 'Bạn', name ? 700 : 600],
+      [' đã dành', 600],
+    ],
+    top,
+    5.2 * U,
+  )
   text(ctx, timeText, W / 2, top + 17 * U, { font: `400 ${13 * U}px ${ANTON}` })
   mixedLine(
     ctx,
