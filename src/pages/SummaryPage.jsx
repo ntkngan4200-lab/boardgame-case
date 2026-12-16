@@ -68,7 +68,7 @@ export function SummaryPage() {
               <p className="font-display text-2xl tracking-wide text-maroon">Chia sẻ ngay!</p>
               <p className="mt-1 text-base leading-relaxed">
                 15 thám tử đầu tiên khoe chiến tích với bạn bè và tag Kính Lúp trên bất kỳ nền tảng nào sẽ nhận được
-                voucher 5% cho sản phẩm tiếp theo của Kính Lúp đấy.
+                voucher 10% cho sản phẩm tiếp theo của Kính Lúp đấy.
               </p>
               <p className="mt-4 border-t border-maroon/20 pt-4 text-sm leading-relaxed text-maroon/80">
                 Thời gian tính từ lúc nhập mã tới khi giải xong Giai đoạn 2, không tính các khoảng bấm Tạm dừng.
