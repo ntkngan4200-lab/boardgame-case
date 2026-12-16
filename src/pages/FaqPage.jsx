@@ -93,9 +93,8 @@ const questions = [
     body: (
       <p>
         Bạn có thể dễ dàng tìm mua sản phẩm tại các kênh mạng xã hội chính thức của Kính Lúp, bao gồm{' '}
-        <SocialName id="facebook">Facebook</SocialName>, <SocialName id="tiktok">Tiktok</SocialName>,{' '}
-        <SocialName id="threads">Threads</SocialName>, <SocialName id="instagram">Instagram</SocialName> và các sàn
-        thương mại điện tử như <SocialName id="shopee">Shopee</SocialName>.
+        <SocialName id="tiktok">TikTok</SocialName>, <SocialName id="instagram">Instagram</SocialName> và{' '}
+        <SocialName id="threads">Threads</SocialName>.
       </p>
     ),
   },

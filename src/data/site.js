@@ -1,4 +1,4 @@
-import { siFacebook, siInstagram, siShopee, siThreads, siTiktok } from 'simple-icons'
+import { siInstagram, siThreads, siTiktok } from 'simple-icons'
 import { products } from './home'
 
 // Mục "Hỗ trợ": dùng chung cho menu sổ xuống ở Header và cột Hỗ trợ ở Footnote
@@ -26,14 +26,7 @@ export const contact = {
 
 // Link trang mạng xã hội / gian hàng (bỏ tham số theo dõi như fbclid). href trống: biểu tượng chưa bấm được
 export const socialLinks = [
-  {
-    id: 'facebook',
-    label: 'Facebook',
-    href: 'https://www.facebook.com/people/K%C3%ADnh-L%C3%BAp-Board-game-ph%C3%A1-%C3%A1n-Vi%E1%BB%87t-Nam/61596411782473/',
-    icon: siFacebook,
-  },
-  { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@kinhlupboardgame', icon: siTiktok },
-  { id: 'threads', label: 'Threads', href: 'https://www.threads.com/@_kinhlupbg', icon: siThreads },
-  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/_kinhlupbg', icon: siInstagram },
-  { id: 'shopee', label: 'Shopee', href: '', icon: siShopee },
+  { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@kinhlupbg', icon: siTiktok },
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/kinhlupbg/', icon: siInstagram },
+  { id: 'threads', label: 'Threads', href: 'https://www.threads.com/@kinhlupbg', icon: siThreads },
 ]
