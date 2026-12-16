@@ -49,12 +49,12 @@ export function PlayClock({ productId }) {
           </button>
         )}
       </div>
-      {timing.pausedAt ? <PausedDialog productId={productId} time={time} /> : null}
+      {timing.pausedAt ? <PausedDialog productId={productId} time={time} auto={timing.autoPaused} /> : null}
     </div>
   )
 }
 
-function PausedDialog({ productId, time }) {
+function PausedDialog({ productId, time, auto }) {
   const dialogRef = useRef(null)
 
   // showModal: khoá phần trang phía sau và đưa focus vào hộp thoại
@@ -77,7 +77,7 @@ function PausedDialog({ productId, time }) {
         Đang tạm dừng
       </h2>
       <p className="mx-auto mt-4 max-w-sm text-balance text-base leading-relaxed">
-        Thời gian tạm dừng không được tính vào thời gian chơi. Bấm Tiếp tục khi cả nhóm đã sẵn sàng phá giải vụ án này.
+        {auto ? 'Đồng hồ đã tự tạm dừng khi bạn rời khỏi vụ án. ' : ''}Thời gian tạm dừng không được tính vào thời gian chơi. Bấm Tiếp tục khi cả nhóm đã sẵn sàng phá giải vụ án này.
       </p>
       <button type="button" className="confirm-button mt-7" autoFocus onClick={() => resumePlay(productId)}>
         Tiếp tục

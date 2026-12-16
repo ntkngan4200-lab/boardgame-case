@@ -11,9 +11,14 @@ const listeners = new Set()
 const results = new Map()
 let saveTimer
 
-// Thời gian chơi tính liên tục từ lúc nhập mã, chỉ trừ các khoảng bấm Tạm dừng (quên tạm dừng thì vẫn tính).
+// Thời gian chơi tính liên tục từ lúc nhập mã, trừ các khoảng tạm dừng. Đồng hồ tự tạm dừng khi rời khỏi các trang
+// vụ án (về trang nhập mã, sang trang khác) hoặc đóng tab; quay lại phải bấm Tiếp tục.
 // Đồng hồ dừng hẳn khi tới trang cuối của vụ án (finalPath).
-// timing: { startedAt (cũng là mã lượt chơi), elapsed (ms đã cộng), lastAt (mốc đã cộng tới), pausedAt, stoppedAt }
+// timing: { startedAt (cũng là mã lượt chơi), elapsed (ms đã cộng), lastAt (mốc đã cộng tới), pausedAt, stoppedAt,
+//   autoPaused (tạm dừng do rời trang), hiddenAt (lúc tab bị ẩn, để tính lại khi tab bị đóng mà không kịp lưu) }
+
+// Tải lại trang trong khoảng này sau khi ẩn tab thì coi như vẫn đang chơi
+const RELOAD_GRACE_MS = 60 * 1000
 
 function emptyProgress() {
   return { path: null, pageLabel: null, selections: {}, finished: false, timing: null, updatedAt: 0 }
@@ -28,6 +33,17 @@ function tick(timing, now) {
   if (!timing) return startTiming(now)
   if (timing.pausedAt || timing.stoppedAt) return timing
   return { ...timing, elapsed: playedTime(timing, now), lastAt: now }
+}
+
+// Mở lại sau khi tab bị ẩn rồi đóng: tạm dừng tại lúc ẩn (tải lại ngay thì chơi tiếp như thường)
+function settleHidden(timing, now) {
+  if (!timing?.hiddenAt || timing.pausedAt || timing.stoppedAt) return timing
+  if (now - timing.hiddenAt < RELOAD_GRACE_MS) return { ...timing, hiddenAt: null }
+  return pauseAt(timing, timing.hiddenAt)
+}
+
+function pauseAt(timing, at) {
+  return { ...timing, elapsed: playedTime(timing, at), lastAt: at, pausedAt: at, autoPaused: true, hiddenAt: null }
 }
 
 // Thời gian chơi (ms) tính tới lúc now
@@ -58,7 +74,10 @@ function current(productId) {
   if (!session) return null
   const key = `${productId}:${session.code}`
   // Tải lại trang giữa chừng: lấy lại tiến trình từ localStorage
-  if (!cache.has(key)) cache.set(key, { ...emptyProgress(), ...readLocal(productId, session.code) })
+  if (!cache.has(key)) {
+    const progress = { ...emptyProgress(), ...readLocal(productId, session.code) }
+    cache.set(key, { ...progress, timing: settleHidden(progress.timing, Date.now()) })
+  }
   return { code: session.code, key, progress: cache.get(key) }
 }
 
@@ -119,6 +138,7 @@ export async function openSession(access, code, mode = 'continue') {
   const latest = (remote?.updatedAt ?? 0) > (local?.updatedAt ?? 0) ? remote : local
   const now = Date.now()
   const progress = restart || !latest ? emptyProgress() : { ...emptyProgress(), ...latest }
+  progress.timing = settleHidden(progress.timing, now)
   // Lượt chơi mới bắt đầu đồng hồ từ 0; lượt đã phá xong giữ nguyên thời gian đã dừng
   if (!progress.finished) progress.timing = tick(progress.timing, now)
   cache.set(`${productId}:${code}`, progress)
@@ -176,7 +196,22 @@ export function pausePlay(productId) {
 export function resumePlay(productId) {
   const timing = current(productId)?.progress.timing
   if (!timing?.pausedAt) return
-  update(productId, { timing: { ...timing, pausedAt: null, lastAt: Date.now() } })
+  update(productId, { timing: { ...timing, pausedAt: null, autoPaused: false, hiddenAt: null, lastAt: Date.now() } })
+}
+
+// Rời khỏi các trang vụ án: tự tạm dừng
+export function autoPausePlay(productId) {
+  const timing = current(productId)?.progress.timing
+  if (!timing || timing.pausedAt || timing.stoppedAt) return
+  update(productId, { timing: pauseAt(timing, Date.now()) })
+}
+
+// Tab bị ẩn (chuyển ứng dụng, khoá máy, đóng tab): ghi lại lúc ẩn. Hiện lại thì xoá, khoảng ẩn vẫn tính như thường.
+export function markPlayHidden(productId, hidden) {
+  const timing = current(productId)?.progress.timing
+  if (!timing || timing.pausedAt || timing.stoppedAt) return
+  if (hidden ? timing.hiddenAt : !timing.hiddenAt) return
+  update(productId, { timing: { ...tick(timing, Date.now()), hiddenAt: hidden ? Date.now() : null } })
 }
 
 // Gửi thời gian của lượt chơi đã xong lên máy chủ (gửi lại cùng lượt thì máy chủ không ghi thêm).
