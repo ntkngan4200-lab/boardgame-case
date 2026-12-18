@@ -2,6 +2,7 @@ import { BuyButton } from '../components/BuyButton'
 import { CaseBand } from '../components/CaseBand'
 import { FoldList } from '../components/FoldList'
 import { socialLinks } from '../data/site'
+import { usePageMeta } from '../lib/usePageMeta'
 
 // Tên mạng xã hội gạch dưới; có link (điền trong src/data/site.js) thì bấm được
 function SocialName({ id, children }) {
@@ -101,6 +102,11 @@ const questions = [
 ]
 
 export function FaqPage() {
+  usePageMeta({
+    path: '/ho-tro/faq',
+    description:
+      'Giải đáp về board game phá án Kính Lúp: chơi được bao nhiêu người, mất bao lâu, chơi một mình được không, phù hợp độ tuổi nào và mua ở đâu.',
+  })
   return (
     <>
       <title>FAQ&apos;s · Hỗ trợ · Kính Lúp</title>

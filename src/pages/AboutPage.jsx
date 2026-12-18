@@ -1,8 +1,14 @@
 import mascot from '../assets/brand/mascot-chao.png'
 import { CaseBand } from '../components/CaseBand'
+import { usePageMeta } from '../lib/usePageMeta'
 
 // Trang "Về Kính Lúp" theo thiết kế Drive "Web/About Us.png"
 export function AboutPage() {
+  usePageMeta({
+    path: '/ve-kinh-lup',
+    description:
+      'Bắt đầu bằng niềm đam mê với trinh thám và board game, Kính Lúp mang đến những sản phẩm đầu tư từ cốt truyện đến chất lượng sản phẩm.',
+  })
   return (
     <>
       <title>Về Kính Lúp · Kính Lúp</title>

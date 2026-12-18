@@ -3,6 +3,7 @@ import { BuyButton } from '../components/BuyButton'
 import { CaseBand } from '../components/CaseBand'
 import { FoldList } from '../components/FoldList'
 import { guideDocuments, guideImages } from '../data/guide'
+import { usePageMeta } from '../lib/usePageMeta'
 
 function GuideImage({ image, className = '' }) {
   return (
@@ -113,6 +114,11 @@ function PhoneMockup({ image }) {
 }
 
 export function GuidePage() {
+  usePageMeta({
+    path: '/ho-tro/huong-dan-choi',
+    description:
+      'Hướng dẫn chơi board game phá án Kính Lúp: kiểm tra hồ sơ, quét mã truy cập trang vụ án, xác định mục tiêu điều tra, lập luận từ hồ sơ và kiểm tra đáp án.',
+  })
   return (
     <>
       <title>Hướng dẫn chơi · Hỗ trợ · Kính Lúp</title>

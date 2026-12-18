@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+# Trang chơi cần mã truy cập: không đưa lên kết quả tìm kiếm
+Disallow: /p1/o1/
+Disallow: /p1/o2/
+Disallow: /p1/huong-dan
+Disallow: /p1/tom-tat
+
+Sitemap: https://kinhlup.org/sitemap.xml

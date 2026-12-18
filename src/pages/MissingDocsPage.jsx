@@ -2,8 +2,14 @@ import mascot from '../assets/brand/mascot-dung.png'
 import { CaseBand } from '../components/CaseBand'
 import { CaseGrid } from '../components/CaseGrid'
 import { docRequestProducts } from '../data/support'
+import { usePageMeta } from '../lib/usePageMeta'
 
 export function MissingDocsPage() {
+  usePageMeta({
+    path: '/ho-tro/ho-so',
+    description:
+      'Hộp Kính Lúp bị thiếu hoặc hư hỏng hồ sơ? Chọn vụ án và để lại thông tin liên hệ, Kính Lúp sẽ gửi bản điện tử của hồ sơ cần bổ sung đến bạn.',
+  })
   return (
     <>
       <title>Hồ sơ · Hỗ trợ · Kính Lúp</title>

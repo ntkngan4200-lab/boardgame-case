@@ -1,11 +1,17 @@
 import { BuyButton } from '../components/BuyButton'
 import { CaseGrid } from '../components/CaseGrid'
 import { hook, products } from '../data/home'
+import { usePageMeta } from '../lib/usePageMeta'
 
 export function HomePage() {
+  usePageMeta({
+    path: '/',
+    description:
+      'Kính Lúp – board game phá án Việt Nam. Đọc lời khai, soi bằng chứng, giải mã manh mối và cùng bạn bè hoặc tự mình tìm ra sự thật trong các vụ án được cung cấp.',
+  })
   return (
     <>
-      <title>Kính Lúp</title>
+      <title>Kính Lúp – Board game phá án Việt Nam</title>
       <h1 className="sr-only">Kính Lúp</h1>
 
       {/* Hook: ảnh tràn hết bề ngang ngay đầu trang, giữ đúng tỉ lệ gốc, không bị cắt */}
