@@ -28,5 +28,5 @@ export const products = [
   { id: 'p6', poster: sapRaMatF, comingSoon: true },
 ]
 
-// Để trống, điền sau: link mua hàng cho nút "Mua ngay"
-export const buyUrl = ''
+// Link mua hàng cho nút "Mua ngay" (cửa hàng TikTok Shop); để trống thì nút không bấm được
+export const buyUrl = 'https://vt.tiktok.com/ZS9ax4vsdYkEH-cEdyA/'
