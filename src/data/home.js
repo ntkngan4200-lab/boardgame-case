@@ -29,4 +29,4 @@ export const products = [
 ]
 
 // Link mua hàng cho nút "Mua ngay" (cửa hàng TikTok Shop); để trống thì nút không bấm được
-export const buyUrl = 'https://vt.tiktok.com/ZS9ax4vsdYkEH-cEdyA/'
+export const buyUrl = 'https://vt.tiktok.com/ZSGpUhLRs/?page=TikTokShop'
