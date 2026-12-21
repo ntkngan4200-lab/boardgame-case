@@ -31,10 +31,9 @@ const questions = [
     title: 'Một Vụ án có thể chơi tối đa bao nhiêu người?',
     body: (
       <p>
-        Trò chơi không giới hạn số lượng người tham gia. Vì mỗi vụ án sở hữu lượng khá lớn hồ sơ cần nghiên cứu, nên dù
-        nhóm có đông người, ai cũng sẽ có phần việc riêng để thỏa sức đóng góp. Tuy nhiên, nếu nhóm của bạn có từ 6–8
-        thành viên trở lên, bạn hoàn toàn có thể cân nhắc chia thành nhiều đội nhỏ để cuộc đua phá án thêm phần kịch
-        tính.
+        Mỗi vụ án phù hợp nhất cho 1–5 người chơi. Vì mỗi vụ án sở hữu lượng khá lớn hồ sơ cần nghiên cứu, nên ai trong
+        nhóm cũng sẽ có phần việc riêng để thỏa sức đóng góp. Nếu nhóm của bạn có từ 6 thành viên trở lên, bạn hoàn toàn
+        có thể cân nhắc chia thành nhiều đội nhỏ để cuộc đua phá án thêm phần kịch tính.
       </p>
     ),
   },

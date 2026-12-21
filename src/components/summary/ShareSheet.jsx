@@ -7,7 +7,6 @@ import { renderSummaryImage } from '../../lib/summaryImage'
 const PLATFORMS = [
   { id: 'tiktok', web: () => 'https://www.tiktok.com/upload' },
   { id: 'threads', web: (caption) => `https://www.threads.net/intent/post?text=${encodeURIComponent(caption)}` },
-  { id: 'instagram', web: () => 'https://www.instagram.com/' },
 ].map((platform) => {
   const link = socialLinks.find((item) => item.id === platform.id)
   const handle = `@${link.href.replace(/\/$/, '').split('/').pop().replace(/^@/, '')}`
@@ -16,7 +15,7 @@ const PLATFORMS = [
 
 const FILE_NAME = 'kinh-lup-pha-an.png'
 
-// Điện thoại có bảng chia sẻ của hệ thống (chọn được TikTok/Threads/Instagram đã cài) và nhận được tệp ảnh
+// Điện thoại có bảng chia sẻ của hệ thống (chọn được TikTok/Threads đã cài) và nhận được tệp ảnh
 function canShareFile(file) {
   return window.matchMedia('(pointer: coarse)').matches && Boolean(navigator.canShare?.({ files: [file] }))
 }
@@ -136,7 +135,7 @@ function ShareDialog({ name, title, timeText, date, fasterThan, slowest, fastest
         )}
       </div>
 
-      <div className="mt-6 grid grid-cols-3 gap-3">
+      <div className="mt-6 grid grid-cols-2 gap-3">
         {PLATFORMS.map((platform) => (
           <button
             key={platform.id}
