@@ -1,4 +1,4 @@
-import { siInstagram, siThreads, siTiktok } from 'simple-icons'
+import { siFacebook, siInstagram, siThreads, siTiktok } from 'simple-icons'
 import { products } from './home'
 
 // Mục "Hỗ trợ": dùng chung cho menu sổ xuống ở Header và cột Hỗ trợ ở Footnote
@@ -29,4 +29,5 @@ export const socialLinks = [
   { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@kinhlupbg', icon: siTiktok },
   { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/kinhlupbg/', icon: siInstagram },
   { id: 'threads', label: 'Threads', href: 'https://www.threads.com/@kinhlupbg', icon: siThreads },
+  { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597462875916', icon: siFacebook },
 ]
